@@ -1,0 +1,2 @@
+xingtian
+-DCATKIN_DEVEL_PREFIX=/home/zyz/workspace/xingtian_model/devel -DCMAKE_INSTALL_PREFIX=/home/zyz/workspace/xingtian_model/install -G Unix Makefiles

@@ -1,0 +1,34 @@
+<launch>
+  <!-- 加载机器人描述参数 -->
+  <param
+    name="robot_description"
+    textfile="$(find xingtian)/urdf/xingtian.urdf" />
+  
+  <!-- 启动robot_state_publisher节点 -->
+  <node
+    name="robot_state_publisher"
+    pkg="robot_state_publisher"
+    type="robot_state_publisher"
+    output="screen" />
+  
+  <!-- 启动joint_state_publisher_gui节点 -->
+  <node
+    name="joint_state_publisher_gui"
+    pkg="joint_state_publisher_gui"
+    type="joint_state_publisher_gui" />
+  
+  <!-- 发布base_footprint到base_link的静态变换 -->
+  <node
+    name="tf_footprint_base"
+    pkg="tf"
+    type="static_transform_publisher"
+    args="0 0 0 0 0 0 base_footprint base 40" />
+  
+  <!-- 启动RViz -->
+  <node
+    name="rviz"
+    pkg="rviz"
+    type="rviz"
+    args="-d $(find xingtian)/urdf.rviz"
+    required="false" />
+</launch>
